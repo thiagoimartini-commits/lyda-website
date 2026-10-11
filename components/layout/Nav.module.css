@@ -1,0 +1,98 @@
+/* Slim bar sitting on top of the hero (scrolls away with the page) — the wrap is a transparent strip, the bar is the container */
+.nav_wrap {
+  position:       absolute;
+  inset-inline:   var(--size-0);
+  top:            var(--size-0);
+  z-index:        var(--z-sticky);
+  padding-top:    var(--size-2);
+  pointer-events: none;
+}
+.nav_wrap .nav_contain {
+  max-width:        var(--column-width-7);
+  padding-inline:   var(--size-1-5) var(--size-0-5);
+  border-radius:    var(--radius-md);
+  background-color: var(--background-one);
+  pointer-events:   auto;
+}
+.nav_layout {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  gap:             var(--size-2);
+  height:          var(--size-3);
+}
+.nav_logo {
+  display: flex;
+  color:   var(--heading-main);
+}
+.nav_logo_img {
+  display: block;
+  height:  var(--size-1-25);
+  width:   auto;
+}
+.nav_logo:hover { color: var(--heading-accent); }
+
+.nav_links {
+  display: flex;
+  gap:     var(--size-2);
+}
+.nav_link {
+  font-family:    var(--font-family-text-sm);
+  font-size:      var(--font-size-text-sm);
+  font-weight:    var(--weight-medium);
+  line-height:    var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color:          var(--paragraph);
+}
+.nav_link:hover { color: var(--heading-accent); }
+
+.nav_actions {
+  display:     flex;
+  align-items: center;
+  gap:         var(--size-0-75);
+}
+/* Matches the bar's slight rounding instead of the default pill */
+.nav_actions .nav_cta { border-radius: var(--radius-sm); }
+.nav_toggle {
+  display:          none;
+  align-items:      center;
+  justify-content:  center;
+  width:            var(--size-2-5);
+  height:           var(--size-2-5);
+  font-size:        var(--icon-md);
+  color:            var(--heading-main);
+  background-color: var(--transparent);
+  border:           var(--border-regular) solid var(--border);
+  border-radius:    var(--radius-full);
+  cursor:           pointer;
+}
+
+.nav_menu {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-1);
+  padding-block:  var(--size-1) var(--size-1-5);
+  border-top:     var(--border-regular) solid var(--border);
+}
+.nav_menu[hidden] { display: none; }
+.nav_menu_link {
+  font-family:    var(--font-family-h4);
+  font-size:      var(--font-size-h4);
+  font-weight:    var(--font-weight-h4);
+  line-height:    var(--font-height-h4);
+  letter-spacing: var(--font-spacing-h4);
+  color:          var(--heading-main);
+}
+
+@media (max-width: 64rem) {
+  .nav_wrap .nav_contain { max-width: var(--column-width-10); }
+}
+@media (min-width: 768px) {
+  .nav_menu { display: none !important; }
+}
+@media (max-width: 767px) {
+  .nav_wrap .nav_contain { max-width: var(--container-main); padding-inline: var(--size-1-5) var(--size-0-75); }
+  .nav_links,
+  .nav_cta    { display: none; }
+  .nav_toggle { display: inline-flex; }
+}

@@ -1,0 +1,46 @@
+.field {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-0-375);
+}
+.field_label {
+  font-family:    var(--font-family-text-sm);
+  font-size:      var(--font-size-text-sm);
+  font-weight:    var(--weight-medium);
+  line-height:    var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color:          var(--heading-main);
+}
+.field_input {
+  width:            100%;
+  padding:          var(--size-0-75) var(--size-1);
+  font-family:      var(--font-family-text-md);
+  font-size:        var(--font-size-text-md);
+  font-weight:      var(--font-weight-text-md);
+  line-height:      var(--font-height-text-md);
+  letter-spacing:   var(--font-spacing-text-md);
+  color:            var(--form-text-pressed);
+  background-color: var(--form-background);
+  border:           var(--border-regular) solid var(--form-border);
+  border-radius:    var(--radius-md);
+  outline:          none;
+}
+.field_input::placeholder { color: var(--form-text); }
+.field_input:hover {
+  background-color: var(--form-background-hover);
+  border-color:     var(--form-border-hover);
+}
+.field_input:focus {
+  background-color: var(--form-background-pressed);
+  border-color:     var(--form-border-pressed);
+  color:            var(--form-text-pressed);
+}
+.field_input_error { border-color: var(--color-error); }
+.field_error {
+  font-family:    var(--font-family-text-sm);
+  font-size:      var(--font-size-text-sm);
+  font-weight:    var(--font-weight-text-sm);
+  line-height:    var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color:          var(--color-error);
+}

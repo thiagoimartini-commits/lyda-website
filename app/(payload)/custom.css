@@ -1,0 +1,28 @@
+/* Admin chrome — exempt from site design tokens. Reads --theme-elevation-* only. */
+
+/* Sidebar link polish */
+.nav__link { gap: 0.5rem; padding-block: 0.5rem !important; padding-inline: 0.625rem !important; border-radius: 0.25rem; transition: background-color 0.15s ease, color 0.15s ease; }
+.nav__link, .nav__link:hover, .nav__link:focus { text-decoration: none; }
+.nav__link:hover { background-color: var(--theme-elevation-100); color: var(--theme-elevation-1000); }
+.nav__link:has(.nav__link-indicator) { background-color: var(--theme-elevation-100); }
+.nav__link-indicator { display: none; }
+
+/* Per-collection icons — Step 1: shared ::before box */
+.nav__link[href$='/collections/form-submissions']::before,
+.nav__link[href$='/collections/notification-recipients']::before,
+.nav__link[href$='/collections/posts']::before,
+.nav__link[href$='/collections/media']::before,
+.nav__link[href$='/collections/users']::before,
+.nav__link[href$='/globals/site-settings']::before {
+  content: ''; display: inline-block;
+  width: 1.35rem; height: 1.35rem; flex-shrink: 0;
+  background-repeat: no-repeat; background-position: center; background-size: contain;
+}
+
+/* Step 2: one background-image per slug */
+.nav__link[href$='/collections/form-submissions']::before        { background-image: url('/admin-nav-icons/tray.svg'); }
+.nav__link[href$='/collections/notification-recipients']::before { background-image: url('/admin-nav-icons/bell.svg'); }
+.nav__link[href$='/collections/posts']::before                   { background-image: url('/admin-nav-icons/file-text.svg'); }
+.nav__link[href$='/collections/media']::before                   { background-image: url('/admin-nav-icons/image.svg'); }
+.nav__link[href$='/collections/users']::before                   { background-image: url('/admin-nav-icons/users.svg'); }
+.nav__link[href$='/globals/site-settings']::before               { background-image: url('/admin-nav-icons/gear.svg'); }

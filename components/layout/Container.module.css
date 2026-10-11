@@ -1,0 +1,9 @@
+/* No padding-inline by design — side margins come from the max-width
+   calculation in globals.css plus margin-inline: auto below. */
+.container {
+  width:         100%;
+  margin-inline: auto;
+}
+.container_sm   { max-width: var(--container-sm); }
+.container_main { max-width: var(--container-main); }
+.container_full { max-width: var(--container-full); }

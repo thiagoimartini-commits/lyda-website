@@ -1,0 +1,87 @@
+/* ── Base ─────────────────────────────── */
+.btn {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             var(--size-0-5);
+  font-family:     var(--primary-family);
+  font-weight:     var(--weight-semibold);
+  border-style:    solid;
+  border-width:    var(--border-regular);
+  border-radius:   var(--radius-full);
+  cursor:          pointer;
+  white-space:     nowrap;
+  /* Transitions handled by GSAP — do not add CSS transitions to interactive elements */
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor:  not-allowed;
+}
+
+/* ── Variants — all colors from [data-theme] tokens ── */
+.btn_primary {
+  background-color: var(--btn-primary-background);
+  border-color:     var(--btn-primary-border);
+  color:            var(--btn-primary-text);
+}
+.btn_primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-background-hover);
+  border-color:     var(--btn-primary-border-hover);
+  color:            var(--btn-primary-text-hover);
+}
+
+.btn_secondary {
+  background-color: var(--btn-secondary-background);
+  border-color:     var(--btn-secondary-border);
+  color:            var(--btn-secondary-text);
+}
+.btn_secondary:hover:not(:disabled) {
+  background-color: var(--btn-secondary-background-hover);
+  border-color:     var(--btn-secondary-border-hover);
+  color:            var(--btn-secondary-text-hover);
+}
+
+.btn_tertiary {
+  background-color: var(--btn-tertiary-background);
+  border-color:     var(--btn-tertiary-border);
+  color:            var(--btn-tertiary-text);
+}
+.btn_tertiary:hover:not(:disabled) {
+  background-color: var(--btn-tertiary-background-hover);
+  border-color:     var(--btn-tertiary-border-hover);
+  color:            var(--btn-tertiary-text-hover);
+}
+
+/* ── Sizes ────────────────────────────── */
+.btn_sm {
+  font-size:   var(--font-size-text-sm);
+  padding:     var(--size-0-375) var(--size-1);
+  line-height: var(--line-height-1-3);
+}
+.btn_md {
+  font-size:   var(--font-size-text-md);
+  padding:     var(--size-0-75) var(--size-1-5);
+  line-height: var(--line-height-1-3);
+}
+.btn_lg {
+  font-size:   var(--font-size-text-lg);
+  padding:     var(--size-1) var(--size-2);
+  line-height: var(--line-height-1-3);
+}
+.btn_tertiary.btn_sm,
+.btn_tertiary.btn_md,
+.btn_tertiary.btn_lg { padding-inline: var(--size-0); }
+
+/* ── Loading spinner ──────────────────── */
+.btn_spinner {
+  display:          block;
+  width:            var(--icon-sm);
+  height:           var(--icon-sm);
+  border:           var(--size-0-125) solid currentColor;
+  border-top-color: transparent;
+  border-radius:    var(--radius-full);
+  animation:        btn-spin 0.6s linear infinite;
+}
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}

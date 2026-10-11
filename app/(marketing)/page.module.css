@@ -1,0 +1,594 @@
+/* ============================================================
+   HOME — page-scoped section styles
+   Pattern: {section}_home_{part}
+   ============================================================ */
+
+/* ── Shared roles (one rule, many page-scoped selectors) ───── */
+.bikes_home_eyebrow,
+.why_home_eyebrow,
+.stores_home_eyebrow,
+.vision_home_eyebrow,
+.manifesto_home_eyebrow,
+.savings_home_eyebrow,
+.cta_home_eyebrow {
+  font-family:    var(--font-family-text-sm);
+  font-size:      var(--font-size-text-sm);
+  font-weight:    var(--weight-semibold);
+  line-height:    var(--font-height-text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color:          var(--heading-accent);
+}
+
+.hero_home_paragraph,
+.stores_home_paragraph,
+.vision_home_paragraph,
+.manifesto_home_paragraph,
+.cta_home_paragraph {
+  font-family:    var(--font-family-text-lg);
+  font-size:      var(--font-size-text-lg);
+  font-weight:    var(--font-weight-text-lg);
+  line-height:    var(--font-height-text-lg);
+  letter-spacing: var(--font-spacing-text-lg);
+  color:          var(--paragraph);
+}
+
+.savings_home_bar_label,
+.savings_home_stat_label {
+  font-family:    var(--font-family-text-sm);
+  font-size:      var(--font-size-text-sm);
+  font-weight:    var(--font-weight-text-sm);
+  line-height:    var(--font-height-text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color:          var(--paragraph);
+}
+
+
+/* ── INTRO — fixed overlay on first paint; GSAP lifts it into the hero ── */
+.intro_home_wrap {
+  position:         fixed;
+  inset:            var(--size-0);
+  z-index:          var(--z-modal);
+  display:          flex;
+  flex-direction:   column;
+  align-items:      center;
+  justify-content:  center;
+  gap:              var(--size-1);
+  background-color: var(--background-one);
+  /* Failsafe: never trap the page behind the overlay if JS doesn't run */
+  animation:        intro-failsafe 0s linear 6s forwards;
+}
+@keyframes intro-failsafe { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro_home_wrap { display: none; }
+}
+.intro_home_mask {
+  overflow:      hidden;
+  padding-block: var(--size-0-25);
+}
+.intro_home_logo {
+  display: block;
+  height:  var(--size-3);
+  width:   auto;
+  color:   var(--heading-main);
+}
+.intro_home_tagline {
+  font-family:    var(--font-family-text-sm);
+  font-size:      var(--font-size-text-sm);
+  font-weight:    var(--weight-medium);
+  line-height:    var(--font-height-text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color:          var(--paragraph);
+}
+.intro_home_bar {
+  position: absolute;
+  inset:    auto var(--size-0) var(--size-0);
+  height:   var(--size-0-25);
+}
+.intro_home_bar_fill {
+  display:          block;
+  height:           100%;
+  background-color: var(--heading-accent);
+  transform:        scaleX(0);
+  transform-origin: left center;
+}
+
+
+/* ── HERO — blurred full-bleed photo, sharp shot framed in a phone ── */
+.hero_home_wrap {
+  position: relative;
+  overflow: clip;
+}
+/* Bleeds past the edges so the blur never shows a soft border */
+.hero_home_bg {
+  position:       absolute;
+  inset:          calc(var(--size-2) * -1);
+  container-type: size;
+}
+/* Both photo layers (backdrop + phone screen) share this placement so they stay aligned.
+   The bike's centre sits at 53.4% of the photo's width, pinned to the box centre
+   (= the phone's centre). Height is the smallest that still covers the box:
+   100cqh for height, 60cqw (= 1.07 × box width at the photo's ratio) so the off-centre
+   pin never leaves a gap at the sides. Bottom-anchored: extra height trims sky, not wheels. */
+.hero_home_bg_img,
+.hero_home_img {
+  position:  absolute;
+  bottom:    var(--size-0);
+  left:      50%;
+  width:     auto;
+  height:    max(100cqh, 60cqw);
+  max-width: none;
+  translate: -53.4% 0;
+}
+.hero_home_bg_img { filter: blur(var(--size-0-375)); }
+.hero_home_contain {
+  position: relative;
+  z-index:  var(--z-raised);
+}
+/* Fixed height + minmax(0, 1fr) row: the phone overflows the bottom and gets clipped */
+.hero_home_layout {
+  display:               grid;
+  grid-template-columns: 1fr var(--column-width-4) 1fr;
+  grid-template-rows:    minmax(0, 1fr);
+  column-gap:            var(--size-3);
+  align-items:           center;
+  height:                100svh;   /* nav floats on top, hero takes the full viewport */
+}
+.hero_home_content {
+  display:        flex;
+  flex-direction: column;
+  align-items:    flex-start;
+  gap:            var(--size-2);
+}
+.hero_home_eyebrow {
+  font-family:    var(--font-family-text-lg);
+  font-size:      var(--font-size-text-lg);
+  font-weight:    var(--font-weight-text-lg);
+  line-height:    var(--font-height-text-lg);
+  letter-spacing: var(--font-spacing-text-lg);
+  color:          var(--heading-main);
+}
+/* Hero title in the site's sans (Outfit) instead of the serif h1 family, a touch heavier.
+   Size / leading / tracking stay on the h1 bundle from <Heading size="h1">. */
+.hero_home_wrap .hero_home_heading {
+  font-family: var(--font-family-h5);
+  font-weight: var(--weight-medium);
+}
+.hero_home_line {
+  display:       block;
+  overflow:      hidden;
+  padding-block: var(--size-0-5);
+  margin-block:  calc(var(--size-0-5) * -1);
+}
+.hero_home_line > span { display: inline-block; }
+.hero_home_btn_wrap {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       var(--size-0-75);
+}
+/* Same slight rounding as the nav CTA */
+.hero_home_btn_wrap .hero_home_btn { border-radius: var(--radius-sm); }
+
+/* Phone mockup — PNG frame (phone-frame.png, 518×1042) layered over the screen.
+   Screen insets + corner radius are measured from the PNG's transparent cutout
+   (480×1015px, r≈68px), grown ~1px so the photo tucks under the rim. */
+.hero_home_phone {
+  position:     relative;
+  align-self:   start;
+  margin-top:   var(--section-space-xl);
+  aspect-ratio: 518 / 1042;
+}
+.hero_home_phone_screen {
+  position:      absolute;
+  inset:         1.25% 3.48% 1.15%;
+  overflow:      hidden;
+  border-radius: 14.3% / 6.8%;
+}
+.hero_home_phone_frame { pointer-events: none; }
+/* Same box as the backdrop, shifted by the screen's position (vars set by HeroFocusSync) */
+.hero_home_focus {
+  position:       absolute;
+  container-type: size;   /* same size as the backdrop box → same cq-based photo size */
+  left:     var(--focus-left);
+  top:      var(--focus-top);
+  width:    var(--focus-width);
+  height:   var(--focus-height);
+}
+/* Over a photo: brightest text token, the muted paragraph grey gets lost on the horizon */
+.hero_home_paragraph {
+  justify-self: end;
+  color:        var(--heading-main);
+}
+
+
+
+/* ── BIKES ────────────────────────────────────────────────── */
+.bikes_home_layout {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-3);
+}
+.bikes_home_header {
+  display:         flex;
+  flex-wrap:       wrap;
+  justify-content: space-between;
+  align-items:     flex-end;
+  gap:             var(--size-2);
+}
+.bikes_home_content {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-1);
+  max-width:      var(--column-width-7);
+}
+
+
+/* ── POR QUE LYDA ─────────────────────────────────────────── */
+.why_home_layout {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-3);
+}
+.why_home_content {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-1);
+  max-width:      var(--column-width-7);
+}
+.why_home_grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   var(--gutter);
+  list-style:            none;
+}
+.why_home_item { display: flex; }
+.why_home_card {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-0-75);
+  width:          100%;
+  padding:        var(--size-2);
+}
+.why_home_card_icon {
+  width:         var(--icon-xl);
+  height:        var(--icon-xl);
+  margin-bottom: var(--size-1);
+  color:         var(--heading-accent);
+}
+.why_home_card_paragraph {
+  font-family:    var(--font-family-text-md);
+  font-size:      var(--font-size-text-md);
+  font-weight:    var(--font-weight-text-md);
+  line-height:    var(--font-height-text-md);
+  letter-spacing: var(--font-spacing-text-md);
+  color:          var(--paragraph);
+}
+
+
+/* ── VISÃO ────────────────────────────────────────────────── */
+.vision_home_layout {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     flex-start;
+  gap:             var(--gutter);
+}
+.vision_home_content {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-1-5);
+  width:          var(--column-width-6);
+}
+.vision_home_signature {
+  margin-top:     var(--size-2);
+  font-family:    var(--font-family-h3);
+  font-size:      var(--font-size-h3);
+  font-weight:    var(--font-weight-h3);
+  line-height:    var(--font-height-h3);
+  letter-spacing: var(--font-spacing-h3);
+  color:          var(--heading-main);
+}
+.vision_home_signature em {
+  font-style: normal;
+  color:      var(--heading-accent);
+}
+.vision_home_text {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-2);
+  width:          var(--column-width-5);
+  padding-top:    var(--size-3);
+}
+.vision_home_quote {
+  padding-left:   var(--size-1-5);
+  border-left:    var(--border-hover) solid var(--heading-accent);
+  font-family:    var(--font-family-h4);
+  font-size:      var(--font-size-h4);
+  font-weight:    var(--font-weight-h4);
+  line-height:    var(--font-height-h4);
+  letter-spacing: var(--font-spacing-h4);
+  color:          var(--heading-main);
+}
+
+
+/* ── MANIFESTO ────────────────────────────────────────────── */
+.manifesto_home_content {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            var(--size-2);
+  text-align:     center;
+}
+.manifesto_home_paragraph { max-width: var(--column-width-6); }
+
+
+/* ── ECONOMIA ─────────────────────────────────────────────── */
+.savings_home_layout {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  gap:             var(--gutter);
+}
+.savings_home_content {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-1-5);
+  width:          var(--column-width-6);
+}
+.savings_home_list {
+  margin-top: var(--size-1);
+  border-top: var(--border-regular) solid var(--border);
+  list-style: none;
+}
+.savings_home_list_item {
+  display:        flex;
+  align-items:    baseline;
+  gap:            var(--size-1-5);
+  padding-block:  var(--size-1);
+  border-bottom:  var(--border-regular) solid var(--border);
+  font-family:    var(--font-family-h6);
+  font-size:      var(--font-size-h6);
+  font-weight:    var(--font-weight-h6);
+  line-height:    var(--font-height-h6);
+  letter-spacing: var(--font-spacing-h6);
+  color:          var(--heading-main);
+}
+.savings_home_list_number {
+  font-family:    var(--mono-family);
+  font-size:      var(--font-size-text-sm);
+  font-weight:    var(--font-weight-text-sm);
+  line-height:    var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color:          var(--heading-accent);
+}
+.savings_home_card {
+  width:   var(--column-width-5);
+  padding: var(--size-2-5);
+}
+.savings_home_bars {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-2);
+}
+.savings_home_card_icon {
+  width:  var(--icon-xl);
+  height: var(--icon-xl);
+  color:  var(--heading-accent);
+}
+.savings_home_bar_meta {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     baseline;
+  gap:             var(--size-1);
+  margin-bottom:   var(--size-0-75);
+}
+.savings_home_bar_value {
+  white-space:    nowrap;
+  font-family:    var(--font-family-h3);
+  font-size:      var(--font-size-h3);
+  font-weight:    var(--font-weight-h3);
+  line-height:    var(--font-height-h3);
+  letter-spacing: var(--font-spacing-h3);
+  color:          var(--heading-main);
+}
+.savings_home_bar_track {
+  height:           var(--size-1);
+  overflow:         hidden;
+  border-radius:    var(--radius-full);
+  background-color: var(--border);
+}
+.savings_home_bar_fill,
+.savings_home_bar_fill_highlight {
+  width:            100%;
+  height:           100%;
+  border-radius:    var(--radius-full);
+  transform-origin: left center;
+  background-color: var(--paragraph);
+}
+.savings_home_bar_fill_highlight { background-color: var(--heading-accent); }
+
+.savings_home_stats {
+  display:               grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top:            var(--section-space-sm);
+  border-top:            var(--border-regular) solid var(--border);
+}
+.savings_home_stat {
+  display:        flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap:            var(--size-0-5);
+  padding:        var(--size-2) var(--size-1-5) var(--size-0);
+}
+.savings_home_stat + .savings_home_stat { border-left: var(--border-regular) solid var(--border); }
+.savings_home_stat:first-child { padding-left: var(--size-0); }
+.savings_home_stat_value {
+  font-family:    var(--font-family-h1);
+  font-size:      var(--font-size-h1);
+  font-weight:    var(--font-weight-h1);
+  line-height:    var(--font-height-h1);
+  letter-spacing: var(--font-spacing-h1);
+  color:          var(--heading-main);
+}
+
+
+/* ── LOJAS ────────────────────────────────────────────────── */
+.stores_home_layout {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-3);
+}
+.stores_home_content {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-1);
+  max-width:      var(--column-width-7);
+}
+.stores_home_grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   var(--gutter);
+  list-style:            none;
+}
+.stores_home_item { display: flex; }
+.stores_home_card {
+  width:   100%;
+  padding: var(--size-0-75);
+}
+.stores_home_card_inner {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--size-1);
+  height:         100%;
+}
+.stores_home_img_wrap {
+  position:      relative;
+  aspect-ratio:  4 / 5;
+  overflow:      hidden;
+  border-radius: var(--radius-xl);
+}
+.stores_home_img {
+  object-fit:  cover;
+  will-change: transform;
+}
+.stores_home_badge {
+  position:         absolute;
+  top:              var(--size-1);
+  left:             var(--size-1);
+  display:          inline-flex;
+  align-items:      center;
+  gap:              var(--size-0-375);
+  padding:          var(--size-0-375) var(--size-0-75);
+  border-radius:    var(--radius-full);
+  background-color: var(--btn-primary-background);
+  color:            var(--btn-primary-text);
+  font-family:      var(--font-family-text-sm);
+  font-size:        var(--font-size-text-sm);
+  font-weight:      var(--weight-semibold);
+  line-height:      var(--font-height-text-sm);
+  letter-spacing:   var(--font-spacing-text-sm);
+}
+.stores_home_card_body {
+  display:        flex;
+  flex-direction: column;
+  flex-grow:      1;
+  align-items:    flex-start;
+  gap:            var(--size-0-75);
+  padding:        var(--size-0-75);
+}
+.stores_home_instagram {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            var(--size-0-375);
+  font-family:    var(--font-family-text-sm);
+  font-size:      var(--font-size-text-sm);
+  font-weight:    var(--weight-medium);
+  line-height:    var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color:          var(--heading-accent);
+}
+.stores_home_instagram:hover { color: var(--heading-main); }
+.stores_home_card_paragraph {
+  font-family:    var(--font-family-text-md);
+  font-size:      var(--font-size-text-md);
+  font-weight:    var(--font-weight-text-md);
+  line-height:    var(--font-height-text-md);
+  letter-spacing: var(--font-spacing-text-md);
+  color:          var(--paragraph);
+}
+.stores_home_card_btn { margin-top: auto; }
+
+
+/* ── CTA / CONTATO ────────────────────────────────────────── */
+.cta_home_layout {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  gap:             var(--gutter);
+}
+.cta_home_content {
+  display:        flex;
+  flex-direction: column;
+  align-items:    flex-start;
+  gap:            var(--size-1-5);
+  width:          var(--column-width-6);
+}
+.cta_home_btn_wrap {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       var(--size-0-75);
+}
+.cta_home_form { width: var(--column-width-5); }
+.cta_home_card {
+  padding:    var(--size-2-5);
+  box-shadow: var(--shadow-xl);
+}
+.cta_home_card_heading { margin-bottom: var(--size-1-5); }
+
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 64rem) {
+  .hero_home_layout {
+    grid-template-columns: 1fr;
+    grid-template-rows:    auto;
+    row-gap:               var(--size-3);
+    height:                auto;
+    padding-top:           var(--section-space-xl);
+  }
+  .hero_home_phone {
+    order:         1;   /* phone last, bleeding off the bottom */
+    justify-self:  center;
+    width:         var(--column-width-8);
+    margin-top:    var(--size-0);
+    margin-bottom: calc(var(--section-space-lg) * -1);
+  }
+  .hero_home_paragraph { justify-self: start; }
+
+  .vision_home_layout,
+  .savings_home_layout,
+  .cta_home_layout { flex-direction: column; align-items: stretch; gap: var(--size-3); }
+
+  .vision_home_content,
+  .vision_home_text,
+  .savings_home_content,
+  .savings_home_card,
+  .cta_home_content,
+  .cta_home_form { width: 100%; }
+
+  .vision_home_text { padding-top: var(--size-0); }
+
+  .why_home_grid,
+  .stores_home_grid { grid-template-columns: repeat(2, 1fr); }
+
+  .savings_home_stats { grid-template-columns: repeat(2, 1fr); }
+  .savings_home_stat:nth-child(3) { padding-left: var(--size-0); border-left: none; }
+}
+
+@media (max-width: 47.99rem) {
+  .hero_home_phone { width: var(--column-width-10); }
+
+  .why_home_grid,
+  .stores_home_grid { grid-template-columns: 1fr; }
+
+}

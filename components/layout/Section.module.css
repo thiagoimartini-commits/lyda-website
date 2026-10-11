@@ -1,0 +1,12 @@
+.section {
+  background-color: var(--background-one);
+  width:            100%;
+  scroll-margin-top: var(--size-4);
+}
+.section_none { padding-block: var(--size-0); }
+.section_xs   { padding-block: var(--section-space-xs); }
+.section_sm   { padding-block: var(--section-space-sm); }
+.section_md   { padding-block: var(--section-space-md); }
+.section_lg   { padding-block: var(--section-space-lg); }
+.section_xl   { padding-block: var(--section-space-xl); }
+.section_2xl  { padding-block: var(--section-space-2xl); }

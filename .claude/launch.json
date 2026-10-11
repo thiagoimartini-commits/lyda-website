@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lyda-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000,
+      "autoPort": true
+    },
+    {
+      "name": "pace-os-demo",
+      "runtimeExecutable": "/Users/thiagomartini/Developer/pace-os/node_modules/.bin/vite",
+      "runtimeArgs": ["/Users/thiagomartini/Developer/pace-os", "--port=3101", "--strictPort"],
+      "port": 3101
+    }
+  ]
+}
