@@ -9,6 +9,7 @@ import { Heading } from '@/components/ui/Heading'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Logo } from '@/components/ui/Logo'
+import { LeadForm } from '@/components/home/LeadForm'
 import { HeroFocusSync } from '@/components/home/HeroFocusSync'
 import { BikeShowroom, type Bike } from '@/components/home/BikeShowroom'
 import { PageMotion } from '@/components/motion/PageMotion'
@@ -400,6 +401,16 @@ export default function HomePage() {
                   <WhatsappLogo weight="bold" aria-hidden="true" /> WhatsApp
                 </Button>
               </div>
+            </div>
+
+            {/* Dark card on the light band — echoes the black/white rhythm of the page */}
+            <div className={s.cta_home_form} data-theme="dark" data-animate="fade-up">
+              <Card className={s.cta_home_card}>
+                <Heading as="h3" size="h4" className={s.cta_home_card_heading}>
+                  Prefere que a gente te <em>chame?</em>
+                </Heading>
+                <LeadForm models={bikes.map((b) => b.name)} />
+              </Card>
             </div>
           </div>
         </Container>
