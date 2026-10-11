@@ -1,7 +1,7 @@
 # Lyda — overrides de marca
 
-Rede de lojas de bikes elétricas na Grande Florianópolis (SC). Site institucional + captação de leads
-(WhatsApp por loja e formulário → Payload).
+Rede de lojas de bikes elétricas na Grande Florianópolis (SC). Site institucional; contato só por WhatsApp
+(o formulário da seção Contato monta a mensagem e abre o wa.me — nada é salvo, sem Brevo).
 
 ## Paleta (atualizada 2026-10-08 — a marca abandonou Neon Surge, Ignite Orange e Daintree)
 | Nome      | Hex     | Token          |
@@ -42,5 +42,13 @@ vieram do Instagram (máx. ~640px) — trocar por fotos próprias das lojas.
 O número geral `site.whatsapp` (51 — RS) veio do site antigo; confirmar qual usar.
 
 ## Infra
-- Neon: projeto `lyda-website` (`misty-wildflower-34214056`, aws-sa-east-1). Hoje um único banco serve dev e prod — criar branch `dev` no Neon antes de ter dados reais.
+- Neon: projeto `lyda-website` (`misty-wildflower-34214056`, aws-sa-east-1). Branch `main` = produção (só na Vercel);
+  branch `dev` (`br-empty-pine-b62rru17`, criado 2026-10-11) = `.env.local`. Usuário de teste do admin só no `dev` (credenciais no `.env.local`).
 - Payload: `push: false`; schema só via migrações (`payload/migrations`), produção aplica no boot (`prodMigrations`).
+
+## Admin (Payload)
+- Visual da marca em `app/(payload)/custom.css` (paleta quente, Outfit + Instrument Serif, botões em pílula, login com foto).
+- Dashboard (`payload/components/WelcomeDashboard.tsx`) se monta a partir do config: coleção/global nova aparece sozinha.
+  Ícone próprio = slug no mapa `icons` + linha `#nav-<slug>` no custom.css (senão usa o cubo).
+- `Leads` e `Notificações` estão `hidden` (site não coleta lead); tabelas mantidas.
+- Uploads de Mídia em produção dependem do R2 (vars vazias hoje).

@@ -1,28 +1,113 @@
-/* Admin chrome — exempt from site design tokens. Reads --theme-elevation-* only. */
+/* Admin chrome — exempt from site design tokens (admin standard). Brand values are hardcoded here
+   on purpose; they mirror styles/globals.css (neutral + brand scales). Payload's own styles live in
+   @layer payload-default, so these unlayered rules win without !important. */
 
-/* Sidebar link polish */
-.nav__link { gap: 0.5rem; padding-block: 0.5rem !important; padding-inline: 0.625rem !important; border-radius: 0.25rem; transition: background-color 0.15s ease, color 0.15s ease; }
+/* ── Brand theme ─────────────────────────────────────────────
+   Warm neutral scale from the site's Off White (#F0EEE7) to Black (#18181A).
+   Payload derives every --theme-elevation-* from these, in both light and dark mode. */
+:root {
+  --color-base-0:    #F0EEE7;
+  --color-base-50:   #EBE9E2;
+  --color-base-100:  #E6E4DD;
+  --color-base-150:  #DCDAD4;
+  --color-base-200:  #D3D1CA;
+  --color-base-250:  #C5C3BC;
+  --color-base-300:  #B7B5AF;
+  --color-base-350:  #A9A7A1;
+  --color-base-400:  #999892;
+  --color-base-450:  #8A8884;
+  --color-base-500:  #7A7975;
+  --color-base-550:  #6D6C69;
+  --color-base-600:  #605F5C;
+  --color-base-650:  #535250;
+  --color-base-700:  #474646;
+  --color-base-750:  #3B3B3B;
+  --color-base-800:  #2D2D2F;
+  --color-base-850:  #222224;
+  --color-base-900:  #18181A;
+  --color-base-950:  #131314;
+  --color-base-1000: #0E0E0F;
+
+  /* Fonts come from next/font in app/(payload)/layout.tsx */
+  --font-body:  var(--font-outfit), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  --style-radius-s: 8px;
+  --style-radius-m: 12px;
+  --style-radius-l: 16px;
+
+  /* Site rule: black & white, yellow only as a detail on black. Light accent = gray. */
+  --lyda-accent: #535250;
+}
+html[data-theme='dark'] { --lyda-accent: #F5C849; }
+
+::selection { background: #F5C849; color: #18181A; }
+
+/* Serif display headings, like the site (Instrument Serif has a single 400 weight) */
+h1 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
+
+/* Pill buttons, like the site */
+.btn { border-radius: 999px; }
+
+/* WelcomeDashboard replaces Payload's empty widget area. Only the empty-state text is hidden,
+   so widgets registered later (admin.dashboard.widgets) still show up. */
+.modular-dashboard__empty { display: none; }
+
+
+/* ── Auth screens (login, first user, forgot/reset password) ─
+   Split layout: photo on the left, form on the right. Photo goes through
+   Next's image optimizer — the original file is 2.5 MB. */
+.template-minimal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 100vh;
+  padding: 0;
+}
+.template-minimal::before {
+  content: '';
+  background:
+    linear-gradient(to top, rgb(24 24 26 / 0.55), rgb(24 24 26 / 0) 50%),
+    url('/_next/image?url=%2Fimages%2Fhero.avif&w=1920&q=75') center / cover no-repeat;
+}
+.template-minimal .template-minimal__wrap {
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 26rem;
+  padding: 4rem 1.5rem;
+}
+.login__brand { justify-content: flex-start; margin-bottom: 2.5rem; }
+
+@media (max-width: 64rem) {
+  .template-minimal { grid-template-columns: 1fr; }
+  .template-minimal::before { display: none; }
+}
+
+
+/* ── Sidebar ──────────────────────────────────────────────── */
+.nav-group__toggle {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+
+.nav__link { gap: 0.5rem; padding-block: 0.5rem !important; padding-inline: 0.625rem !important; border-radius: 999px; transition: background-color 0.15s ease, color 0.15s ease; }
 .nav__link, .nav__link:hover, .nav__link:focus { text-decoration: none; }
 .nav__link:hover { background-color: var(--theme-elevation-100); color: var(--theme-elevation-1000); }
 .nav__link:has(.nav__link-indicator) { background-color: var(--theme-elevation-100); }
 .nav__link-indicator { display: none; }
 
-/* Per-collection icons — Step 1: shared ::before box */
-.nav__link[href$='/collections/form-submissions']::before,
-.nav__link[href$='/collections/notification-recipients']::before,
-.nav__link[href$='/collections/posts']::before,
-.nav__link[href$='/collections/media']::before,
-.nav__link[href$='/collections/users']::before,
-.nav__link[href$='/globals/site-settings']::before {
-  content: ''; display: inline-block;
-  width: 1.35rem; height: 1.35rem; flex-shrink: 0;
-  background-repeat: no-repeat; background-position: center; background-size: contain;
+/* Icons: SVGs are used as masks so they take --lyda-accent in light and dark mode.
+   Every link gets one — a new collection/global shows the cube until it gets its own:
+   drop a Phosphor bold SVG in /public/admin-nav-icons/ and add one --nav-icon line below.
+   Keyed by id (nav-<slug> / nav-global-<slug>), not href: the active link is a <div> with no href. */
+.nav__link::before {
+  content: ''; flex-shrink: 0;
+  width: 1.25rem; height: 1.25rem;
+  background-color: var(--lyda-accent);
+  mask: var(--nav-icon, url('/admin-nav-icons/cube.svg')) center / contain no-repeat;
 }
-
-/* Step 2: one background-image per slug */
-.nav__link[href$='/collections/form-submissions']::before        { background-image: url('/admin-nav-icons/tray.svg'); }
-.nav__link[href$='/collections/notification-recipients']::before { background-image: url('/admin-nav-icons/bell.svg'); }
-.nav__link[href$='/collections/posts']::before                   { background-image: url('/admin-nav-icons/file-text.svg'); }
-.nav__link[href$='/collections/media']::before                   { background-image: url('/admin-nav-icons/image.svg'); }
-.nav__link[href$='/collections/users']::before                   { background-image: url('/admin-nav-icons/users.svg'); }
-.nav__link[href$='/globals/site-settings']::before               { background-image: url('/admin-nav-icons/gear.svg'); }
+#nav-posts                { --nav-icon: url('/admin-nav-icons/file-text.svg'); }
+#nav-media                { --nav-icon: url('/admin-nav-icons/image.svg'); }
+#nav-users                { --nav-icon: url('/admin-nav-icons/users.svg'); }
+#nav-global-site-settings { --nav-icon: url('/admin-nav-icons/gear.svg'); }

@@ -1,9 +1,9 @@
 .dashboardLink {
   display: flex; align-items: center; gap: 0.625rem;
-  padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; border-radius: 999px;
   color: var(--theme-elevation-800); font-weight: 500;
   text-decoration: none; /* both base AND :hover needed to kill underline */
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .dashboardLink:hover { background-color: var(--theme-elevation-100); color: var(--theme-elevation-1000); text-decoration: none; }
-.dashboardLink__icon { flex-shrink: 0; color: #ac8c33; }
+.dashboardLink__icon { flex-shrink: 0; color: var(--lyda-accent); } /* set in app/(payload)/custom.css */

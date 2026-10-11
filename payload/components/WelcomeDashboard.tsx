@@ -1,44 +1,94 @@
 import type { Icon } from '@phosphor-icons/react'
-import { Bell, FileText, Gear, Image, Tray, Users } from '@phosphor-icons/react/dist/ssr'
+import { ArrowUpRight, Cube, FileText, Gear, Image, Users } from '@phosphor-icons/react/dist/ssr'
+import type { ServerProps } from 'payload'
 import styles from './WelcomeDashboard.module.css'
 
-type Tool = { title: string; href: string; icon: Icon; description: string }
+// Icon per slug. A new collection/global shows up on the dashboard on its own (with the fallback icon);
+// add its slug here — and to custom.css for the sidebar — to give it a proper one.
+const icons: Record<string, Icon> = {
+  posts:           FileText,
+  media:           Image,
+  users:           Users,
+  'site-settings': Gear,
+}
 
-const tools: Tool[] = [
-  { title: 'Leads',                 href: '/admin/collections/form-submissions',        icon: Tray,
-    description: 'Contatos do formulário do site. Acompanhe o status de Novo → Convertido.' },
-  { title: 'Notificações',          href: '/admin/collections/notification-recipients', icon: Bell,
-    description: 'Quem recebe um e-mail a cada novo lead.' },
-  { title: 'Blog',                  href: '/admin/collections/posts',                   icon: FileText,
-    description: 'Crie, edite e publique artigos.' },
-  { title: 'Mídia',                 href: '/admin/collections/media',                   icon: Image,
-    description: 'Envie e organize imagens e arquivos. Armazenados no Cloudflare R2.' },
-  { title: 'Configurações do Site', href: '/admin/globals/site-settings',               icon: Gear,
-    description: 'Nome, e-mail, WhatsApp, endereço e redes sociais.' },
-  { title: 'Usuários',              href: '/admin/collections/users',                   icon: Users,
-    description: 'Quem tem acesso a este painel.' },
-]
+type Tool = { slug: string; title: string; description?: string; href: string; count?: number }
 
-export function WelcomeDashboard() {
+const text = (value: unknown) => (typeof value === 'string' ? value : undefined)
+
+export async function WelcomeDashboard({ payload, user, permissions }: ServerProps) {
+  // admin.hidden can be a boolean or a ({ user }) => boolean
+  const hidden = (h: unknown) => (typeof h === 'function' ? Boolean(h({ user })) : Boolean(h))
+  const adminRoute = payload.config.routes.admin
+  const groups = new Map<string, Tool[]>()
+  const add = (group: unknown, tool: Tool) => {
+    const name = text(group) ?? 'Outros'
+    groups.set(name, [...(groups.get(name) ?? []), tool])
+  }
+
+  // Only what this user can see and read — keeps the dashboard right once roles exist
+  const collections = payload.config.collections.filter(
+    (c) => !hidden(c.admin.hidden) && permissions?.collections?.[c.slug]?.read,
+  )
+  const counts = await Promise.all(
+    collections.map((c) => payload.count({ collection: c.slug, user, overrideAccess: false }).then((r) => r.totalDocs)),
+  )
+  collections.forEach((c, i) => add(c.admin.group, {
+    slug:        c.slug,
+    title:       text(c.labels.plural) ?? c.slug,
+    description: text(c.admin.description),
+    href:        `${adminRoute}/collections/${c.slug}`,
+    count:       counts[i],
+  }))
+
+  payload.config.globals
+    .filter((g) => !hidden(g.admin.hidden) && permissions?.globals?.[g.slug]?.read)
+    .forEach((g) => add(g.admin.group, {
+      slug:        g.slug,
+      title:       text(g.label) ?? g.slug,
+      description: text(g.admin.description),
+      href:        `${adminRoute}/globals/${g.slug}`,
+    }))
+
+  const firstName = text(user?.name)?.split(' ')[0]
+
   return (
     <section className={styles.welcome}>
-      <h2 className={styles.welcome__heading}>Bem-vindo ao painel da Lyda</h2>
-      <p className={styles.welcome__lead}>
-        Aqui você gerencia os leads, o conteúdo e as configurações do site. As alterações são publicadas na hora,
-        exceto posts marcados como Rascunho.
-      </p>
-      <div className={styles.welcome__grid}>
-        {tools.map((tool) => {
-          const IconComponent = tool.icon
-          return (
-            <a key={tool.href} href={tool.href} className={styles.card}>
-              <IconComponent weight="bold" size={32} className={styles.card__icon} />
-              <div className={styles.card__title}>{tool.title}</div>
-              <div className={styles.card__desc}>{tool.description}</div>
-            </a>
-          )
-        })}
-      </div>
+      <header className={styles.welcome__header}>
+        <div>
+          <p className={styles.welcome__eyebrow}>{firstName ? `Olá, ${firstName}` : 'Painel'}</p>
+          <h1 className={styles.welcome__heading}>Bem-vindo à <em>Lyda.</em></h1>
+          <p className={styles.welcome__lead}>
+            Tudo o que move o site num lugar só. As alterações são publicadas na hora, exceto o que estiver em Rascunho.
+          </p>
+        </div>
+        <a href="/" target="_blank" rel="noopener" className={styles.welcome__site}>
+          Ver site <ArrowUpRight weight="bold" size={16} />
+        </a>
+      </header>
+
+      {[...groups].map(([group, tools]) => (
+        <div key={group} className={styles.group}>
+          <h2 className={styles.group__title}>{group}</h2>
+          <div className={styles.group__grid}>
+            {tools.map((tool) => {
+              const IconComponent = icons[tool.slug] ?? Cube
+              return (
+                <a key={tool.href} href={tool.href} className={styles.card}>
+                  <span className={styles.card__top}>
+                    <IconComponent weight="bold" size={26} className={styles.card__icon} />
+                    {tool.count !== undefined && (
+                      <span className={styles.card__count}>{tool.count} {tool.count === 1 ? 'item' : 'itens'}</span>
+                    )}
+                  </span>
+                  <span className={styles.card__title}>{tool.title}</span>
+                  {tool.description && <span className={styles.card__desc}>{tool.description}</span>}
+                </a>
+              )
+            })}
+          </div>
+        </div>
+      ))}
     </section>
   )
 }

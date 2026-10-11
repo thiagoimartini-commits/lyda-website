@@ -4,6 +4,7 @@ export const FormSubmissions: CollectionConfig = {
   slug: 'form-submissions',
   labels: { singular: 'Lead', plural: 'Leads' },
   admin: {
+    hidden: true, // ponytail: site no longer collects leads (contact is WhatsApp-only); tables kept, nothing deleted
     useAsTitle: 'name',
     group: 'Formulários & Leads',
     description: 'Todos os envios de formulário do site. Use o Status para acompanhar cada lead.',

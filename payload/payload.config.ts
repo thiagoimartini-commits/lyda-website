@@ -26,8 +26,16 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname, '..') },
-    meta: { titleSuffix: ' — Lyda' },
+    meta: {
+      titleSuffix: ' — Lyda',
+      icons: [{ rel: 'icon', url: '/favicon.ico' }],
+    },
     components: {
+      graphics: {
+        Logo: '@/payload/components/Brand#BrandLogo',
+        Icon: '@/payload/components/Brand#BrandIcon',
+      },
+      beforeLogin:     ['@/payload/components/LoginIntro#LoginIntro'],
       beforeNavLinks:  ['@/payload/components/DashboardNavLink#DashboardNavLink'],
       beforeDashboard: ['@/payload/components/WelcomeDashboard#WelcomeDashboard'],
     },

@@ -4,6 +4,7 @@ export const NotificationRecipients: CollectionConfig = {
   slug: 'notification-recipients',
   labels: { singular: 'Destinatário', plural: 'Notificações' },
   admin: {
+    hidden: true, // ponytail: site no longer collects leads (contact is WhatsApp-only); tables kept, nothing deleted
     useAsTitle: 'email',
     group: 'Formulários & Leads',
     description: 'Quem recebe alerta por e-mail a cada novo lead. Desative para pausar sem excluir.',

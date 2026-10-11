@@ -8,6 +8,10 @@ type Args = {
   searchParams: Promise<{ [key: string]: string | string[] }>
 }
 
+// Payload's admin is request-time by nature (auth cookies, per-user data) — let the segment block
+// instead of asking Cache Components for a static shell.
+export const instant = false
+
 export const generateMetadata = ({ params, searchParams }: Args): Promise<Metadata> =>
   generatePageMetadata({ config, params, searchParams })
 

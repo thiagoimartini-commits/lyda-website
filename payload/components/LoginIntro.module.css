@@ -1,0 +1,15 @@
+/* Admin chrome — exempt from site tokens. Mirrors the site's eyebrow + serif display heading. */
+.intro { margin-bottom: 2rem; }
+.intro__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--lyda-accent);
+}
+.intro__heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: 2.75rem; line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--theme-elevation-1000);
+}
+.intro__heading em { font-style: italic; color: var(--lyda-accent); }
+.intro__lead { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--theme-elevation-500); }
