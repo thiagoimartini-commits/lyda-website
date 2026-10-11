@@ -539,12 +539,6 @@
   flex-wrap: wrap;
   gap:       var(--size-0-75);
 }
-.cta_home_form { width: var(--column-width-5); }
-.cta_home_card {
-  padding:    var(--size-2-5);
-  box-shadow: var(--shadow-xl);
-}
-.cta_home_card_heading { margin-bottom: var(--size-1-5); }
 
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
@@ -573,8 +567,7 @@
   .vision_home_text,
   .savings_home_content,
   .savings_home_card,
-  .cta_home_content,
-  .cta_home_form { width: 100%; }
+  .cta_home_content { width: 100%; }
 
   .vision_home_text { padding-top: var(--size-0); }
 

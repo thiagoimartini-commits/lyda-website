@@ -1,5 +1,4 @@
 import type { CollectionConfig } from 'payload'
-import { sendFormNotification } from '@/lib/brevo/sendFormNotification'
 
 export const FormSubmissions: CollectionConfig = {
   slug: 'form-submissions',
@@ -35,28 +34,4 @@ export const FormSubmissions: CollectionConfig = {
     { name: 'notes',            label: 'Notas internas',   type: 'textarea', admin: { position: 'sidebar', description: 'Não visível para o cliente.' } },
     { name: 'notificationSent', label: 'Notificação enviada', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar', readOnly: true } },
   ],
-  hooks: {
-    afterChange: [
-      async ({ doc, operation, req }) => {
-        if (operation !== 'create') return
-        try {
-          const sent = await sendFormNotification(req.payload, {
-            formName:       doc.formName,
-            submitterName:  doc.name ?? 'Sem nome',
-            submitterEmail: doc.email,
-            phone:          doc.phone ?? undefined,
-            message:        doc.message ?? undefined,
-            extraFields:    doc.data ?? undefined,
-            submissionId:   String(doc.id),
-          })
-          if (sent) {
-            await req.payload.update({ collection: 'form-submissions', id: doc.id, data: { notificationSent: true }, req })
-          }
-        } catch (err) {
-          // Never lose the lead because e-mail failed — it's already saved
-          req.payload.logger.error({ err }, 'Form notification failed')
-        }
-      },
-    ],
-  },
 }
