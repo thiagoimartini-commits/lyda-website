@@ -82,6 +82,19 @@
   text-transform: uppercase;
   color:          var(--paragraph);
 }
+/* Load progress, bottom-right above the bar */
+.intro_home_count {
+  position:       absolute;
+  right:          var(--size-2);
+  bottom:         var(--size-1-5);
+  font-family:    var(--font-family-text-sm);
+  font-size:      var(--font-size-text-sm);
+  font-weight:    var(--font-weight-text-sm);
+  line-height:    var(--font-height-text-sm);
+  letter-spacing: var(--font-spacing-text-sm);
+  color:          var(--paragraph);
+  font-variant-numeric: tabular-nums;
+}
 .intro_home_bar {
   position: absolute;
   inset:    auto var(--size-0) var(--size-0);

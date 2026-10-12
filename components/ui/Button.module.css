@@ -11,7 +11,19 @@
   border-radius:   var(--radius-full);
   cursor:          pointer;
   white-space:     nowrap;
+  /* Contains the click ripple; isolation keeps it above the background, below the label */
+  position:        relative;
+  overflow:        hidden;
+  isolation:       isolate;
   /* Transitions handled by GSAP — do not add CSS transitions to interactive elements */
+}
+/* Click ripple, injected and animated by PageMotion (size, position, opacity set in JS) */
+.btn [data-ripple] {
+  position:         absolute;
+  z-index:          var(--z-below);
+  border-radius:    var(--radius-full);
+  background-color: currentColor;
+  pointer-events:   none;
 }
 .btn:disabled {
   opacity: 0.45;

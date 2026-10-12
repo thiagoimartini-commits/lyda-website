@@ -43,6 +43,12 @@
   line-height:    var(--font-height-text-sm);
   letter-spacing: var(--font-spacing-text-sm);
   color:          var(--paragraph);
+  padding-block:  var(--size-0-25);
+  /* Hover underline: PageMotion animates --underline (0% → 100%) — local animation state, not a token */
+  background-image:    linear-gradient(currentColor, currentColor);
+  background-repeat:   no-repeat;
+  background-position: 0 100%;
+  background-size:     var(--underline, 0%) var(--border-regular);
 }
 .nav_link:hover { color: var(--heading-accent); }
 
@@ -67,7 +73,10 @@
   cursor:           pointer;
 }
 
+.nav_toggle_icon { display: flex; }
+
 .nav_menu {
+  overflow:       hidden; /* height is animated open/closed */
   display:        flex;
   flex-direction: column;
   gap:            var(--size-1);

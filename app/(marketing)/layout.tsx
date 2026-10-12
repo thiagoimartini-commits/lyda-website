@@ -38,9 +38,15 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
   return (
     <html lang="pt-BR" data-theme="light" className={cn(serif.variable, sans.variable)}>
       <body>
-        <Nav />
-        <main id="topo">{children}</main>
-        <Footer />
+        {/* ScrollSmoother wrapper/content (created in PageMotion). Without JS or with reduced motion
+            these are plain divs and the page scrolls natively. */}
+        <div id="smooth-wrapper">
+          <div id="smooth-content">
+            <Nav />
+            <main id="topo">{children}</main>
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   )

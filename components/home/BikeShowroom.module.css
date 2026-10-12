@@ -8,9 +8,20 @@
 
 /* ── Model index ─────────────────────────────── */
 .showroom_list {
+  position:       relative;
   display:        flex;
   flex-direction: column;
   gap:            var(--size-0-5);
+}
+/* Highlight pill behind the active tab — position/size set by GSAP from the tab's box */
+.showroom_indicator {
+  position:         absolute;
+  top:              var(--size-0);
+  left:             var(--size-0);
+  background-color: var(--card-background);
+  border:           var(--border-regular) solid var(--card-border);
+  border-radius:    var(--radius-xl);
+  pointer-events:   none;
 }
 .showroom_tab {
   display:          grid;
@@ -25,11 +36,9 @@
   border-bottom-color: var(--border);
   border-radius:    var(--radius-xl);
   cursor:           pointer;
+  position:         relative; /* paints above the indicator */
 }
-.showroom_tab[aria-selected="true"] {
-  background-color: var(--card-background);
-  border-color:     var(--card-border);
-}
+.showroom_tab[aria-selected="true"] { border-bottom-color: var(--transparent); }
 .showroom_tab_index {
   font-family:    var(--font-family-text-sm);
   font-size:      var(--font-size-text-sm);
@@ -86,13 +95,25 @@
   aspect-ratio:  4 / 5;
   overflow:      hidden;
   border-radius: var(--radius-xl);
+  cursor:        grab;
+  touch-action:  pan-y;  /* horizontal swipes change model, vertical ones scroll the page */
+  user-select:   none;
 }
+.showroom_photo:active { cursor: grabbing; }
+/* Every model's photo is stacked here; GSAP wipes the active one in. Without JS only the first shows. */
+.showroom_slide {
+  position: absolute;
+  inset:    var(--size-0);
+  overflow: hidden;
+}
+.showroom_slide + .showroom_slide { clip-path: inset(0% 0% 0% 100%); }
 .showroom_img {
   object-fit:  cover;
   will-change: transform;
 }
 .showroom_badge {
   position:         absolute;
+  z-index:          var(--z-raised);
   top:              var(--size-1);
   left:             var(--size-1);
   padding:          var(--size-0-375) var(--size-0-75);

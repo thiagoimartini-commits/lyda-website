@@ -102,6 +102,7 @@ export default function HomePage() {
         <div className={s.intro_home_mask}>
           <p className={s.intro_home_tagline} data-intro-tagline>Tua lida em movimento</p>
         </div>
+        <p className={s.intro_home_count}><span data-intro-count>0</span>%</p>
         <div className={s.intro_home_bar}><span className={s.intro_home_bar_fill} data-intro-bar /></div>
       </div>
 
@@ -123,7 +124,7 @@ export default function HomePage() {
 
         <Container className={s.hero_home_contain}>
           <div className={s.hero_home_layout}>
-            <div className={s.hero_home_content}>
+            <div className={s.hero_home_content} data-hero-content>
               <p className={s.hero_home_eyebrow} data-hero-item>Mobilidade elétrica</p>
               <Heading as="h1" size="h1" className={s.hero_home_heading}>
                 <span className={s.hero_home_line}><span data-line>A ilha no</span></span>
@@ -135,7 +136,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className={s.hero_home_phone}>
+            <div className={s.hero_home_phone} data-hero-phone>
               <div className={s.hero_home_phone_screen}>
                 <div className={s.hero_home_focus} data-hero-focus>
                   <Image
@@ -161,7 +162,7 @@ export default function HomePage() {
               />
             </div>
 
-            <p className={s.hero_home_paragraph} data-hero-item>
+            <p className={s.hero_home_paragraph} data-hero-item data-hero-content>
               Bikes elétricas que dispensam CNH pra você passar pela fila de carros, chegar na praia sem
               procurar vaga e viver a Grande Floripa no seu ritmo.
             </p>
@@ -181,9 +182,12 @@ export default function HomePage() {
                   Para cada ritmo, uma <em>Lyda.</em>
                 </Heading>
               </div>
-              <Button href={whatsappUrl()} variant="tertiary" data-animate="fade-up">
-                Ver todas <ArrowRight weight="bold" aria-hidden="true" />
-              </Button>
+              {/* Entrance on a wrapper — the button's own transform belongs to the hover motion */}
+              <div data-animate="fade-up">
+                <Button href={whatsappUrl()} variant="tertiary">
+                  Ver todas <ArrowRight weight="bold" aria-hidden="true" />
+                </Button>
+              </div>
             </div>
 
             <BikeShowroom bikes={bikes} />
@@ -205,8 +209,8 @@ export default function HomePage() {
             <ul className={s.why_home_grid}>
               {features.map(({ icon: Icon, title, text }) => (
                 <li key={title} className={s.why_home_item} data-animate="fade-up">
-                  <Card className={s.why_home_card}>
-                    <Icon weight="bold" className={s.why_home_card_icon} aria-hidden="true" />
+                  <Card className={s.why_home_card} data-hover-lift>
+                    <Icon weight="bold" className={s.why_home_card_icon} aria-hidden="true" data-hover-icon />
                     <Heading as="h3" size="h5" className={s.why_home_card_title}>{title}</Heading>
                     <p className={s.why_home_card_paragraph}>{text}</p>
                   </Card>

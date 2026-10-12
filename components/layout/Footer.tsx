@@ -44,6 +44,7 @@ export function Footer() {
                         <a
                           href={l.href}
                           className={s.footer_link}
+                          data-underline
                           {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
                         >
                           {l.label}

@@ -32,6 +32,7 @@ export function Button({
     return (
       <a
         className={classes}
+        data-btn
         {...(external && !props.href.startsWith('mailto:') && { target: '_blank', rel: 'noopener noreferrer' })}
         {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
       >
@@ -42,7 +43,7 @@ export function Button({
 
   const buttonProps = props as React.ButtonHTMLAttributes<HTMLButtonElement>
   return (
-    <button className={classes} {...buttonProps} disabled={isLoading || buttonProps.disabled}>
+    <button className={classes} data-btn {...buttonProps} disabled={isLoading || buttonProps.disabled}>
       {content}
     </button>
   )
