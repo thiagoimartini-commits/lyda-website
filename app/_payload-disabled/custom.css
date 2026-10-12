@@ -28,7 +28,7 @@
   --color-base-950:  #131314;
   --color-base-1000: #0E0E0F;
 
-  /* Fonts come from next/font in app/(payload)/layout.tsx */
+  /* Fonts come from next/font in app/_payload-disabled/layout.tsx */
   --font-body:  var(--font-outfit), system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
 

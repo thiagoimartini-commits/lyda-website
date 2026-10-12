@@ -46,9 +46,8 @@ O número geral `site.whatsapp` (51 — RS) veio do site antigo; confirmar qual 
   branch `dev` (`br-empty-pine-b62rru17`, criado 2026-10-11) = `.env.local`. Usuário de teste do admin só no `dev` (credenciais no `.env.local`).
 - Payload: `push: false`; schema só via migrações (`payload/migrations`), produção aplica no boot (`prodMigrations`).
 
-## Admin (Payload)
-- Visual da marca em `app/(payload)/custom.css` (paleta quente, Outfit + Instrument Serif, botões em pílula, login com foto).
-- Dashboard (`payload/components/WelcomeDashboard.tsx`) se monta a partir do config: coleção/global nova aparece sozinha.
-  Ícone próprio = slug no mapa `icons` + linha `#nav-<slug>` no custom.css (senão usa o cubo).
-- `Leads` e `Notificações` estão `hidden` (site não coleta lead); tabelas mantidas.
-- Uploads de Mídia em produção dependem do R2 (vars vazias hoje).
+## Admin (Payload) — DESATIVADO (2026-10-12, pedido do cliente)
+- Rotas em `app/_payload-disabled/` (pasta privada `_` = fora do roteamento): `/admin` e `/api/*` não existem.
+  Código, config (`payload/`) e banco Neon intactos. Reativar = renomear de volta para `app/(payload)` (ver README da pasta).
+- O site não depende do Payload (contato é só WhatsApp).
+- Quando ativo: visual da marca em `custom.css`, dashboard se monta do config, `Leads`/`Notificações` hidden, Mídia depende do R2.

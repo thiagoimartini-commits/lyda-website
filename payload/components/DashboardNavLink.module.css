@@ -6,4 +6,4 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .dashboardLink:hover { background-color: var(--theme-elevation-100); color: var(--theme-elevation-1000); text-decoration: none; }
-.dashboardLink__icon { flex-shrink: 0; color: var(--lyda-accent); } /* set in app/(payload)/custom.css */
+.dashboardLink__icon { flex-shrink: 0; color: var(--lyda-accent); } /* set in app/_payload-disabled/custom.css */

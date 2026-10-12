@@ -15,7 +15,7 @@ const eslintConfig = defineConfig([
     // Payload-generated files
     "payload/migrations/**",
     "payload/payload-types.ts",
-    "app/(payload)/admin/importMap.js",
+    "app/_payload-disabled/admin/importMap.js",
   ]),
 ]);
 
