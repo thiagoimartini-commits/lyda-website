@@ -17,26 +17,6 @@ import { stores, whatsappUrl } from '@/lib/site'
 import s from './page.module.css'
 
 const bikes: Bike[] = [
-  {
-    name: 'V8 Pro', badge: '⚡ Top de linha', tagline: 'Potência total.',
-    image: '/images/bike-v8-pro.webp', price: 'R$ 8.490',
-    specs: [
-      { value: '1000W',     label: 'Motor' },
-      { value: '60km',      label: 'Autonomia' },
-      { value: 'LCD Color', label: 'Display' },
-      { value: '20',        label: 'Aro' },
-    ],
-  },
-  {
-    name: 'V9', badge: '✦ Urbana e prática', tagline: 'Leveza e agilidade.',
-    image: '/images/bike-v9.webp', price: 'R$ 7.990',
-    specs: [
-      { value: '1000W',    label: 'Motor' },
-      { value: '45km',     label: 'Autonomia' },
-      { value: 'Dobrável', label: 'Design' },
-      { value: '20',       label: 'Aro' },
-    ],
-  },
   // TODO(cliente): confirmar preço e ficha dos modelos abaixo. V40 = ficha pública do Inow V40 Pro;
   // X18 Plus = ficha da X18 (1000W, ~50km) + tela touch das fotos; N77, X1 e V15 Sport sem ficha pública
   // (só o que se vê nas fotos). Fotos: public/images/Lyda Geral (V15 Sport e V40 da Lyda PB).
