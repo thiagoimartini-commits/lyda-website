@@ -37,25 +37,57 @@ const bikes: Bike[] = [
       { value: '20',       label: 'Aro' },
     ],
   },
-  // TODO(cliente): modelos 3 e 4 são PROVISÓRIOS — trocar nome, specs, preço e foto pelos reais
+  // TODO(cliente): confirmar preço e ficha dos modelos abaixo. V40 = ficha pública do Inow V40 Pro;
+  // X18 Plus = ficha da X18 (1000W, ~50km) + tela touch das fotos; N77, X1 e V15 Sport sem ficha pública
+  // (só o que se vê nas fotos). Fotos: public/images/Lyda Geral (V15 Sport e V40 da Lyda PB).
   {
-    name: 'Modelo 3', badge: 'Em breve', tagline: 'Ficha técnica em breve.', placeholder: true,
-    image: '/images/bike-v8-pro.webp', price: 'A definir',
+    name: 'V40', badge: '⚡ 1000W', tagline: 'Freio hidráulico e NFC.', placeholder: true,
+    image: '/images/bike-v40.webp', price: 'Sob consulta',
     specs: [
-      { value: '—', label: 'Motor' },
-      { value: '—', label: 'Autonomia' },
-      { value: '—', label: 'Display' },
-      { value: '—', label: 'Aro' },
+      { value: '1000W',     label: 'Motor' },
+      { value: '60km',      label: 'Autonomia' },
+      { value: 'Hidráulico', label: 'Freio' },
+      { value: '20',        label: 'Aro' },
     ],
   },
   {
-    name: 'Modelo 4', badge: 'Em breve', tagline: 'Ficha técnica em breve.', placeholder: true,
-    image: '/images/bike-v9.webp', price: 'A definir',
+    name: 'V15 Sport', badge: '✦ Esportiva', tagline: 'Estilo moto, pneu largo.', placeholder: true,
+    image: '/images/bike-v15-sport.webp', price: 'Sob consulta',
     specs: [
-      { value: '—', label: 'Motor' },
-      { value: '—', label: 'Autonomia' },
-      { value: '—', label: 'Design' },
-      { value: '—', label: 'Aro' },
+      { value: '—',     label: 'Motor' },
+      { value: '—',     label: 'Autonomia' },
+      { value: 'Fat',   label: 'Pneu' },
+      { value: 'Longo', label: 'Banco' },
+    ],
+  },
+  {
+    name: 'X18 Plus', badge: '✦ Scooter', tagline: 'Conforto de scooter, com baú.', placeholder: true,
+    image: '/images/bike-x18-plus.webp', price: 'Sob consulta',
+    specs: [
+      { value: '1000W', label: 'Motor' },
+      { value: '50km',  label: 'Autonomia' },
+      { value: 'Touch', label: 'Display' },
+      { value: 'Baú',   label: 'Bagageiro' },
+    ],
+  },
+  {
+    name: 'N77', badge: '✦ Para dois', tagline: 'Garupa com encosto e cesto.', placeholder: true,
+    image: '/images/bike-n77.webp', price: 'Sob consulta',
+    specs: [
+      { value: '—',           label: 'Motor' },
+      { value: '—',           label: 'Autonomia' },
+      { value: 'Com encosto', label: 'Garupa' },
+      { value: 'Dianteiro',   label: 'Cesto' },
+    ],
+  },
+  {
+    name: 'X1', badge: '✦ Compacta', tagline: 'Prática pro dia a dia.', placeholder: true,
+    image: '/images/bike-x1.webp', price: 'Sob consulta',
+    specs: [
+      { value: '—',         label: 'Motor' },
+      { value: '—',         label: 'Autonomia' },
+      { value: 'Duplo',     label: 'Banco' },
+      { value: 'Dianteiro', label: 'Cesto' },
     ],
   },
 ]
